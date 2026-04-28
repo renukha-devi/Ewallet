@@ -1,0 +1,11 @@
+#!/bin/sh
+# Maven Wrapper - uses bundled maven or system maven
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+WRAPPER_JAR="$SCRIPT_DIR/.mvn/wrapper/maven-wrapper.jar"
+
+if [ -f "$WRAPPER_JAR" ]; then
+  exec java -jar "$WRAPPER_JAR" "$@"
+else
+  # Fallback to system mvn
+  exec mvn "$@"
+fi

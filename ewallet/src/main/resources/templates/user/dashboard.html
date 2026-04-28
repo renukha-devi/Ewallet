@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Dashboard — eWallet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<div class="app-layout">
+  <div th:replace="~{fragments/sidebar :: userSidebar}"></div>
+
+  <div class="main-content">
+    <div class="topbar">
+      <div class="topbar-title">Dashboard</div>
+      <div class="topbar-right">
+        <span style="font-size:0.85rem; color:#64748b;">Welcome back, <strong th:text="${currentUser.name}">User</strong></span>
+      </div>
+    </div>
+
+    <div class="page-body">
+      <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+      <div th:if="${error}"   class="alert alert-danger"  th:text="${error}"></div>
+
+      <!-- Wallet Balance Card -->
+      <div class="wallet-card">
+        <div class="wallet-label">Available Balance</div>
+        <div class="wallet-amount">
+          ₹<span th:text="${wallet != null ? #numbers.formatDecimal(wallet.balance, 1, 2) : '0.00'}">0.00</span>
+        </div>
+        <div class="wallet-currency">Indian Rupee (INR)</div>
+        <div class="wallet-actions">
+          <a th:href="@{/user/topup}" class="btn btn-outline btn-sm">💰 Add Money</a>
+          <a th:href="@{/user/send}"  class="btn btn-outline btn-sm">📤 Send</a>
+          <a th:href="@{/user/recharge}" class="btn btn-outline btn-sm">📱 Recharge</a>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="quick-actions">
+        <a th:href="@{/user/topup}" class="quick-action">
+          <div class="qa-icon">💰</div>
+          <div class="qa-label">Add Money</div>
+        </a>
+        <a th:href="@{/user/send}" class="quick-action">
+          <div class="qa-icon">📤</div>
+          <div class="qa-label">Send Money</div>
+        </a>
+        <a th:href="@{/user/recharge}" class="quick-action">
+          <div class="qa-icon">📱</div>
+          <div class="qa-label">Recharge</div>
+        </a>
+        <a th:href="@{/user/transactions}" class="quick-action">
+          <div class="qa-icon">📋</div>
+          <div class="qa-label">History</div>
+        </a>
+      </div>
+
+      <!-- Recent Transactions -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Recent Transactions</div>
+          <a th:href="@{/user/transactions}" class="btn btn-outline-dark btn-sm">View All</a>
+        </div>
+        <div class="card-body" style="padding:0;">
+          <div class="table-wrap">
+            <table th:if="${!recentTx.isEmpty()}">
+              <thead>
+                <tr>
+                  <th>Reference</th>
+                  <th>Type</th>
+                  <th>Description</th>
+                  <th>Date</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr th:each="tx : ${recentTx}">
+                  <td style="font-family:monospace; font-size:0.78rem;" th:text="${tx.reference}"></td>
+                  <td>
+                    <span class="badge"
+                          th:classappend="${tx.type == 'TOPUP' or tx.type == 'RECEIVE'} ? 'badge-success' : 'badge-info'"
+                          th:text="${tx.type}"></span>
+                  </td>
+                  <td th:text="${tx.description ?: '-'}" style="color:#64748b;"></td>
+                  <td th:text="${tx.date}" style="color:#64748b; font-size:0.8rem;"></td>
+                  <td>
+                    <span th:class="${tx.type == 'TOPUP' or tx.type == 'RECEIVE'} ? 'tx-credit' : 'tx-debit'">
+                      <span th:text="${tx.type == 'TOPUP' or tx.type == 'RECEIVE'} ? '+' : '-'"></span>₹<span th:text="${#numbers.formatDecimal(tx.amount,1,2)}"></span>
+                    </span>
+                  </td>
+                  <td><span class="badge badge-success" th:text="${tx.status}"></span></td>
+                </tr>
+              </tbody>
+            </table>
+            <div th:if="${recentTx.isEmpty()}" class="empty-state">
+              <div class="icon">📭</div>
+              <p>No transactions yet. Add money to get started!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-EWalletApplication<ewallet>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.ewallet.EWalletApplication",
+            "projectName": "ewallet",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Users — Admin eWallet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<div class="app-layout">
+  <div th:replace="~{fragments/sidebar :: adminSidebar}"></div>
+
+  <div class="main-content">
+    <div class="topbar">
+      <div class="topbar-title">All Users</div>
+      <div class="topbar-right">
+        <span style="font-size:0.85rem; color:#64748b;"><span th:text="${users.size()}">0</span> registered users</span>
+      </div>
+    </div>
+
+    <div class="page-body">
+      <div class="section-title">Registered Users</div>
+      <div class="section-sub">All user accounts on the eWallet platform.</div>
+
+      <div class="card">
+        <div class="card-body" style="padding:0;">
+          <div class="table-wrap">
+            <table th:if="${!users.isEmpty()}">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Joined</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr th:each="u : ${users}">
+                  <td style="font-family:monospace; color:#64748b;" th:text="${u.id}"></td>
+                  <td>
+                    <div style="display:flex; align-items:center; gap:10px;">
+                      <div class="avatar" style="width:30px;height:30px;font-size:0.75rem;"
+                           th:text="${#strings.substring(u.name,0,1)}"></div>
+                      <span th:text="${u.name}" style="font-weight:600;"></span>
+                    </div>
+                  </td>
+                  <td th:text="${u.email}" style="color:#64748b; font-size:0.85rem;"></td>
+                  <td>
+                    <span th:class="${u.role == 'ADMIN'} ? 'badge badge-warning' : 'badge badge-info'"
+                          th:text="${u.role}"></span>
+                  </td>
+                  <td>
+                    <span th:class="${u.status == 'ACTIVE'} ? 'badge badge-success' : 'badge badge-danger'"
+                          th:text="${u.status}"></span>
+                  </td>
+                  <td th:text="${u.createdDate}" style="color:#64748b; font-size:0.8rem;"></td>
+                </tr>
+              </tbody>
+            </table>
+            <div th:if="${users.isEmpty()}" class="empty-state">
+              <div class="icon">👥</div>
+              <p>No users registered yet.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

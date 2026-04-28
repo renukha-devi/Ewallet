@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<!-- USER SIDEBAR -->
+<aside th:fragment="userSidebar" class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-name">💳 eWallet</div>
+    <div class="brand-sub">Digital Payments</div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Main</div>
+    <a th:href="@{/user/dashboard}"     class="nav-link"><span class="icon">🏠</span> Dashboard</a>
+    <a th:href="@{/user/send}"          class="nav-link"><span class="icon">📤</span> Send Money</a>
+    <a th:href="@{/user/topup}"         class="nav-link"><span class="icon">💰</span> Top Up</a>
+    <a th:href="@{/user/recharge}"      class="nav-link"><span class="icon">📱</span> Recharge &amp; Bills</a>
+
+    <div class="nav-section-label" style="margin-top:8px;">Activity</div>
+    <a th:href="@{/user/transactions}"  class="nav-link"><span class="icon">📋</span> Transactions</a>
+    <a th:href="@{/user/notifications}" class="nav-link">
+      <span class="icon">🔔</span> Notifications
+      <span th:if="${unreadCount > 0}" class="nav-badge" th:text="${unreadCount}"></span>
+    </a>
+    <a th:href="@{/user/profile}"       class="nav-link"><span class="icon">👤</span> Profile</a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="avatar" th:text="${#strings.substring(currentUser.name, 0, 1)}">U</div>
+      <div class="sidebar-user-info">
+        <div class="user-name" th:text="${currentUser.name}">User</div>
+        <div class="user-role">Personal</div>
+      </div>
+      <form th:action="@{/auth/logout}" method="post" style="display:inline;">
+        <button type="submit" class="logout-btn" title="Logout">⏏</button>
+      </form>
+    </div>
+  </div>
+</aside>
+
+<!-- ADMIN SIDEBAR -->
+<aside th:fragment="adminSidebar" class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-name">💳 eWallet</div>
+    <div class="brand-sub">Admin Panel</div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Admin</div>
+    <a th:href="@{/admin/dashboard}"    class="nav-link"><span class="icon">📊</span> Dashboard</a>
+    <a th:href="@{/admin/users}"        class="nav-link"><span class="icon">👥</span> Users</a>
+    <a th:href="@{/admin/transactions}" class="nav-link"><span class="icon">📋</span> All Transactions</a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="avatar" style="background:#f59e0b;">A</div>
+      <div class="sidebar-user-info">
+        <div class="user-name" th:text="${currentUser.name}">Admin</div>
+        <div class="user-role">System Admin</div>
+      </div>
+      <form th:action="@{/auth/logout}" method="post" style="display:inline;">
+        <button type="submit" class="logout-btn" title="Logout">⏏</button>
+      </form>
+    </div>
+  </div>
+</aside>
+</body>
+</html>
